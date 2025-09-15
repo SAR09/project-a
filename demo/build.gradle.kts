@@ -3,11 +3,14 @@ plugins {
 	kotlin("plugin.spring") version "1.9.25"
 	id("org.springframework.boot") version "3.5.5"
 	id("io.spring.dependency-management") version "1.1.7"
+    `maven-publish`
 }
 
 group = "com.github.SAR09"
-version = "1.0.0"
+version = "1.0.2"
 description = "Demo project for Spring Boot"
+
+
 
 java {
 	toolchain {
@@ -35,4 +38,16 @@ kotlin {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            groupId = "com.github.SAR09"
+            artifactId = "project-a"
+            version = "1.0.2"
+
+            from(components["java"])
+        }
+    }
 }
